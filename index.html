@@ -131,6 +131,7 @@ main { padding-block: clamp(2.5rem, 6vw, 5rem) }
 .course h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em }
 .course .note { margin-top: 0.6rem; color: var(--accent); font-size: 0.95rem; font-weight: 500 }
 .course .body { margin-top: 1rem; max-width: 40rem; font-size: 1.08rem }
+.plain li .lvl { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.93rem; font-weight: 400; letter-spacing: 0 }
 .plain li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em }
 
 .say { display: grid; gap: 1.25rem; max-width: 40rem; font-size: 1.2rem; line-height: 1.5 }
@@ -224,6 +225,7 @@ main { padding-block: clamp(2.5rem, 6vw, 5rem) }
   <div class="page-body"><div data-view="teaching" class="stack">
     <div class="course"><h2>Justice and Sustainable Development</h2><p class="note">Community-engaged course</p>
       <p class="body">Students work with organizations around Binghamton on community-based research. Their projects cover green infrastructure, transportation, food security, flood mitigation and housing.</p></div>
+    <div><h2 class="sub">Courses at Binghamton</h2><ul class="plain" data-courses></ul></div>
     <div><h2 class="sub">Teaching fellowships</h2><ul class="plain" data-fellowships></ul></div>
     <div><h2 class="sub">Teaching interests</h2><ul class="plain" data-interests></ul></div>
   </div></div>
@@ -577,6 +579,12 @@ DATA.background = [
   'Bachelor’s in Botany, University of Delhi',
   'Previously Senior Research Fellow, Indian School of Business'
 ];
+DATA.courses = [
+  { title: 'International Environmental Policy', level: 'Undergraduate' },
+  { title: 'Earth Justice', level: 'Graduate and undergraduate' },
+  { title: 'Sustainable Communities', level: 'Graduate' },
+  { title: 'Natural Resource Conservation in the Global South', level: 'Undergraduate' }
+];
 DATA.fellowships = ['Civil Dialogue Teaching Fellow, 2025–26', 'Community-Engaged Teaching Fellow, 2023–24'];
 DATA.episodes = [
   { n: '142', title: 'Poverty-Biodiversity Loss Association and Connected Conservation', guest: 'Rachel Carmenta, University of East Anglia', date: 'May 2026', url: 'https://incommon.podbean.com/e/142-poverty-biodiversity-loss-association-and-connected-conservation/' },
@@ -594,6 +602,7 @@ DATA.publicWork = [
 function renderExtra() {
   const put = (sel, html) => { const b = $(sel); if (b) b.innerHTML = html; };
   put('[data-background]', DATA.background.map((x) => `<li>${esc(x)}</li>`).join(''));
+  put('[data-courses]', DATA.courses.map((c) => `<li>${esc(c.title)}<span class="lvl">${esc(c.level)}</span></li>`).join(''));
   put('[data-fellowships]', DATA.fellowships.map((x) => `<li>${esc(x)}</li>`).join(''));
   put('[data-episodes]', DATA.episodes.map((e) => `<li class="ep"><span class="ep-n">${e.n}</span><div>${ext(e.url, 'ep-t', esc(e.title))}<p class="ep-g">with ${esc(e.guest)}</p></div><span class="ep-d">${e.date}</span></li>`).join(''));
   put('[data-public]', DATA.publicWork.map((w) => `<li class="pub"><span class="pub-year">${w.y}</span><div class="pub-main"><p class="pub-title">${ext(w.url, '', esc(w.title))}</p><p class="pub-meta">${esc(w.meta)}</p></div></li>`).join(''));
