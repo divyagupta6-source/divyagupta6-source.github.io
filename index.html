@@ -132,6 +132,7 @@ main { padding-block: clamp(2.5rem, 6vw, 5rem) }
 .course .note { margin-top: 0.6rem; color: var(--accent); font-size: 0.95rem; font-weight: 500 }
 .course .body { margin-top: 1rem; max-width: 40rem; font-size: 1.08rem }
 .plain li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em }
+.rows-top { border-top: 1px solid var(--ink) }
 .plain .lvl { display: block; margin-top: 0.15rem; font-size: 0.9rem; font-weight: 400; letter-spacing: 0; color: var(--muted) }
 
 .say { display: grid; gap: 1.25rem; max-width: 40rem; font-size: 1.2rem; line-height: 1.5 }
@@ -161,7 +162,7 @@ main { padding-block: clamp(2.5rem, 6vw, 5rem) }
   <nav class="nav" aria-label="Primary">
     <a data-nav="top" href="#about-profile">About</a>
     <a data-nav="top" href="#research-areas">Research</a>
-    <a data-nav="top" href="#teaching">Teaching</a>
+    <a data-nav="top" href="#teaching-courses">Teaching</a>
     <a data-nav="top" href="#engagement-events">Engagement</a>
   </nav>
   <div class="tools">
@@ -221,19 +222,31 @@ main { padding-block: clamp(2.5rem, 6vw, 5rem) }
 </section>
 
 <section data-group="teaching" class="page" hidden>
-  <div class="page-head"><h1>Teaching</h1></div>
-  <div class="page-body"><div data-view="teaching" class="stack">
+  <div class="page-head"><h1>Teaching</h1>
+    <nav class="subnav" aria-label="Teaching sections">
+      <a data-nav="sub" href="#teaching-courses">Courses</a>
+      <a data-nav="sub" href="#teaching-fellowships">Teaching awards and fellowships</a>
+      <a data-nav="sub" href="#teaching-enhancement">Teaching enhancement activities</a>
+    </nav></div>
+  <div class="page-body">
+    <div data-view="teaching-courses" class="stack">
     <div class="course"><h2>Justice and Sustainable Development</h2><p class="note">Community-engaged course</p>
       <p class="body">Students work with organizations around Binghamton on community-based research. Their projects cover green infrastructure, transportation, food security, flood mitigation and housing.</p></div>
     <div><h2 class="sub">Courses</h2><ul class="plain">
       <li>International Environmental Policy<span class="lvl">Undergraduate</span></li>
+      <li>Research Methods for Environment and Sustainability<span class="lvl">Undergraduate</span></li>
       <li>Earth Justice<span class="lvl">Undergraduate and graduate</span></li>
       <li>Sustainable Communities<span class="lvl">Undergraduate and graduate</span></li>
       <li>Natural Resource Conservation in the Global South<span class="lvl">Undergraduate and graduate</span></li>
     </ul></div>
-    <div><h2 class="sub">Teaching fellowships</h2><ul class="plain" data-fellowships></ul></div>
-    <div><h2 class="sub">Teaching interests</h2><ul class="plain" data-interests></ul></div>
-  </div></div>
+    </div>
+    <div data-view="teaching-fellowships" class="stack" hidden>
+      <ul class="plain rows-top" data-fellowships></ul>
+    </div>
+    <div data-view="teaching-enhancement" class="stack" hidden>
+      <p class="intro">Workshops, programs and communities of practice I take part in to develop my teaching. Details coming soon.</p>
+    </div>
+  </div>
 </section>
 
 <section data-group="engagement" class="page" hidden>
@@ -285,7 +298,7 @@ const DATA = {
       sel: ['australians', 'adaptive'] },
     { id: 'broome', name: 'Community resilience in Broome County', short: '', where: 'New York, United States',
       body: 'I study how communities in Broome County build resilience to climate-related disasters. This work connects to my community-engaged teaching.',
-      link: { href: '#teaching', label: 'About the course' } }
+      link: { href: '#teaching-courses', label: 'About the course' } }
   ],
   pubs: [
     { id: 'decentering', y: '2026', theme: 'livelihoods', j: 'World Development', title: 'Decentering climate in vulnerability analysis: On aspiration, striving, and the fullness of life in uncertain times', au: 'H. W. Fischer, K. Devkota, D. Gupta and D. B. Khatri', venue: 'World Development 198, 107214' },
@@ -324,7 +337,7 @@ const DATA = {
   ]
 };
 
-const VIEWS = ['home', 'about-profile', 'about-cv', 'research-areas', 'research-publications', 'teaching', 'engagement-events', 'engagement-podcast', 'engagement-writing', 'contact'];
+const VIEWS = ['home', 'about-profile', 'about-cv', 'research-areas', 'research-publications', 'teaching-courses', 'teaching-fellowships', 'teaching-enhancement', 'engagement-events', 'engagement-podcast', 'engagement-writing', 'contact'];
 const state = { theme: 'all', place: 'all' };
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -534,6 +547,7 @@ function syncToggle() {
 try { const saved = localStorage.getItem('dg-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (err) {}
 
 function show(v) {
+  if (v === 'teaching') v = 'teaching-courses';
   if (!VIEWS.includes(v)) v = 'home';
   const group = v.split('-')[0];
   $$('[data-group]').forEach((s) => { s.hidden = s.dataset.group !== group; });
